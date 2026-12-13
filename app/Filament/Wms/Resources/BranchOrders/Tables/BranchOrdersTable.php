@@ -3,7 +3,9 @@
 namespace App\Filament\Wms\Resources\BranchOrders\Tables;
 
 use App\Enums\BranchOrderStatus;
+use App\Filament\Components\MoneyColumn;
 use App\Services\ReconciliationService;
+use App\Support\PolicyGuard;
 use Filament\Actions\Action;
 use Filament\Actions\EditAction;
 use Filament\Notifications\Notification;
@@ -31,9 +33,7 @@ class BranchOrdersTable
                 TextColumn::make('items'),
                 TextColumn::make('qty')
                     ->numeric(),
-                TextColumn::make('total')
-                    ->money('USD')
-                    ->sortable(),
+                MoneyColumn::make('total'),
                 TextColumn::make('proof')
                     ->label('Proof')
                     ->placeholder('Pending Upload'),
@@ -51,7 +51,7 @@ class BranchOrdersTable
                     ->color('info')
                     ->visible(fn (Model $record) => $record->status === BranchOrderStatus::PendingProof)
                     ->action(function (Model $record) {
-                        abort_unless(auth()->user()->can('update', $record), 403);
+                        PolicyGuard::authorizeUpdate($record);
                         $record->update(['status' => BranchOrderStatus::UnderReview]);
                     }),
                 // [CRITICAL] Reconciliation entry point — runs the atomic
@@ -64,7 +64,7 @@ class BranchOrdersTable
                     ->requiresConfirmation()
                     ->modalDescription('Deducts warehouse stock, creates a completed sales order, settles the branch credit, and writes the audit log — all in one transaction.')
                     ->action(function (Model $record) {
-                        abort_unless(auth()->user()->can('update', $record), 403);
+                        PolicyGuard::authorizeUpdate($record);
 
                         try {
                             $salesOrder = app(ReconciliationService::class)->verifyPayment($record, auth()->user());
@@ -88,7 +88,7 @@ class BranchOrdersTable
                     ->requiresConfirmation()
                     ->modalDescription('Releases the reserved branch credit and marks the order rejected.')
                     ->action(function (Model $record) {
-                        abort_unless(auth()->user()->can('update', $record), 403);
+                        PolicyGuard::authorizeUpdate($record);
 
                         app(ReconciliationService::class)->rejectPayment($record);
 

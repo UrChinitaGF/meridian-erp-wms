@@ -5,7 +5,6 @@ namespace App\Services;
 use App\Enums\BranchOrderStatus;
 use App\Models\BranchOrder;
 use App\Models\Product;
-use App\Support\Sequence;
 use Illuminate\Support\Facades\DB;
 
 class OrderingService
@@ -24,7 +23,7 @@ class OrderingService
     public function placeBranchOrder(int $branchId, int $productId, int $qty, ?string $proof = null): BranchOrder
     {
         return DB::transaction(function () use ($branchId, $productId, $qty, $proof) {
-            $product = Product::query()->whereKey($productId)->lockForUpdate()->firstOrFail();
+            $product = Product::lockAndFind($productId);
 
             $this->inventory->assertStock($product->getKey(), $qty);
 
@@ -35,7 +34,7 @@ class OrderingService
             $branch = $this->credit->assertCanPlaceOrder($branchId, $total);
 
             $order = BranchOrder::create([
-                'order_number' => Sequence::next('FF', 'branch_orders', 'order_number', 9000),
+                'order_number' => BranchOrder::nextNumber(),
                 'branch_id' => $branch->id,
                 'product_id' => $product->id,
                 'qty' => $qty,

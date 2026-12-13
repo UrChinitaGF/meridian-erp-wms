@@ -3,17 +3,9 @@
 namespace App\Filament\Erp\Resources\Vendors\Pages;
 
 use App\Filament\Erp\Resources\Vendors\VendorResource;
-use Filament\Actions\DeleteAction;
-use Filament\Resources\Pages\EditRecord;
+use App\Filament\Pages\BaseEditRecord;
 
-class EditVendor extends EditRecord
+class EditVendor extends BaseEditRecord
 {
     protected static string $resource = VendorResource::class;
-
-    protected function getHeaderActions(): array
-    {
-        return [
-            DeleteAction::make(),
-        ];
-    }
 }

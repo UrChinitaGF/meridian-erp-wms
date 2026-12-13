@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\PurchaseOrderStatus;
+use App\Support\Sequence;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -21,5 +22,11 @@ class PurchaseOrder extends Model
     public function vendor(): BelongsTo
     {
         return $this->belongsTo(Vendor::class);
+    }
+
+    // Sequence contract for purchase orders ("PO-301", prototype parity).
+    public static function nextNumber(): string
+    {
+        return Sequence::next('PO', 'purchase_orders', 'po_number', 300);
     }
 }

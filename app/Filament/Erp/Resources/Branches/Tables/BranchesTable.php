@@ -2,8 +2,8 @@
 
 namespace App\Filament\Erp\Resources\Branches\Tables;
 
-use Filament\Actions\BulkActionGroup;
-use Filament\Actions\DeleteBulkAction;
+use App\Filament\Components\MoneyColumn;
+use App\Filament\Components\TableDefaults;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
@@ -16,8 +16,8 @@ class BranchesTable
             ->columns([
                 TextColumn::make('code')->searchable()->sortable(),
                 TextColumn::make('name')->searchable()->sortable(),
-                TextColumn::make('credit_limit')->label('Credit Limit')->money('USD')->sortable(),
-                TextColumn::make('outstanding_balance')->label('Outstanding')->money('USD')->sortable(),
+                MoneyColumn::make('credit_limit')->label('Credit Limit'),
+                MoneyColumn::make('outstanding_balance')->label('Outstanding'),
                 TextColumn::make('remaining_credit')
                     ->label('Remaining Credit')
                     ->state(fn ($record) => number_format($record->remainingCredit(), 2))
@@ -28,10 +28,6 @@ class BranchesTable
             ->recordActions([
                 EditAction::make(),
             ])
-            ->toolbarActions([
-                BulkActionGroup::make([
-                    DeleteBulkAction::make(),
-                ]),
-            ]);
+            ->toolbarActions(TableDefaults::bulkDeleteToolbar());
     }
 }

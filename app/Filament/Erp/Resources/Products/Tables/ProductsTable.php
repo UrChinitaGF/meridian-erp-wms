@@ -2,11 +2,13 @@
 
 namespace App\Filament\Erp\Resources\Products\Tables;
 
+use App\Enums\ProductStatus;
 use App\Exceptions\InsufficientStockException;
+use App\Filament\Components\MoneyColumn;
+use App\Filament\Components\TableDefaults;
 use App\Services\InventoryService;
+use App\Support\PolicyGuard;
 use Filament\Actions\Action;
-use Filament\Actions\BulkActionGroup;
-use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Forms\Components\Radio;
 use Filament\Forms\Components\TextInput;
@@ -34,16 +36,14 @@ class ProductsTable
                     ->badge()
                     ->color('gray')
                     ->searchable(),
-                TextColumn::make('price')
-                    ->money('USD')
-                    ->sortable(),
+                MoneyColumn::make('price'),
                 TextColumn::make('stock')
                     ->numeric()
                     ->sortable()
                     ->color(fn ($state) => ((int) $state) === 0 ? 'danger' : null),
                 TextColumn::make('status')
                     ->badge()
-                    ->color(fn ($state) => $state === 'Active' ? 'success' : 'gray'),
+                    ->color(fn ($state) => $state === ProductStatus::Active ? 'success' : 'gray'),
             ])
             ->filters([
                 //
@@ -68,7 +68,7 @@ class ProductsTable
                     ->action(function (array $data, Model $record) {
                         // [CRITICAL] Policy check server-side — hiding the button
                         // alone is never the RBAC guarantee (invariant §6.5).
-                        abort_unless(auth()->user()->can('update', $record), 403);
+                        PolicyGuard::authorizeUpdate($record);
 
                         try {
                             DB::transaction(function () use ($data, $record) {
@@ -87,10 +87,6 @@ class ProductsTable
                         Notification::make()->title('Stock updated')->success()->send();
                     }),
             ])
-            ->toolbarActions([
-                BulkActionGroup::make([
-                    DeleteBulkAction::make(),
-                ]),
-            ]);
+            ->toolbarActions(TableDefaults::bulkDeleteToolbar());
     }
 }

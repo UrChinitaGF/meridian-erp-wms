@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\SalesOrderStatus;
+use App\Support\Sequence;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -22,5 +23,11 @@ class SalesOrder extends Model
     public function branch(): BelongsTo
     {
         return $this->belongsTo(Branch::class);
+    }
+
+    // Sequence contract for sales orders ("SO-8001", prototype parity).
+    public static function nextNumber(): string
+    {
+        return Sequence::next('SO', 'sales_orders', 'order_number', 8000);
     }
 }

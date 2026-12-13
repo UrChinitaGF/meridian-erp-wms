@@ -3,7 +3,9 @@
 namespace App\Filament\Erp\Resources\PurchaseOrders\Schemas;
 
 use App\Enums\PurchaseOrderStatus;
-use App\Support\Sequence;
+use App\Filament\Components\MoneyInput;
+use App\Filament\Components\StatusSelect;
+use App\Models\PurchaseOrder;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
@@ -18,7 +20,7 @@ class PurchaseOrderForm
                     ->label('PO #')
                     ->required()
                     ->unique(ignoreRecord: true)
-                    ->default(fn () => Sequence::next('PO', 'purchase_orders', 'po_number', 300)),
+                    ->default(fn () => PurchaseOrder::nextNumber()),
                 Select::make('vendor_id')
                     ->relationship('vendor', 'name')
                     ->searchable()
@@ -28,15 +30,8 @@ class PurchaseOrderForm
                     ->required()
                     ->maxLength(255)
                     ->placeholder('Table Frames (x50)'),
-                TextInput::make('total')
-                    ->required()
-                    ->numeric()
-                    ->minValue(0)
-                    ->prefix('$'),
-                Select::make('status')
-                    ->options(PurchaseOrderStatus::class)
-                    ->default(PurchaseOrderStatus::Pending)
-                    ->required(),
+                MoneyInput::make('total'),
+                StatusSelect::make(PurchaseOrderStatus::class, PurchaseOrderStatus::Pending),
             ]);
     }
 }

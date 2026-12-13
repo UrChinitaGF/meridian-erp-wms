@@ -3,17 +3,9 @@
 namespace App\Filament\Erp\Resources\ActivityLogs\Pages;
 
 use App\Filament\Erp\Resources\ActivityLogs\ActivityLogResource;
-use Filament\Actions\DeleteAction;
-use Filament\Resources\Pages\EditRecord;
+use App\Filament\Pages\BaseEditRecord;
 
-class EditActivityLog extends EditRecord
+class EditActivityLog extends BaseEditRecord
 {
     protected static string $resource = ActivityLogResource::class;
-
-    protected function getHeaderActions(): array
-    {
-        return [
-            DeleteAction::make(),
-        ];
-    }
 }

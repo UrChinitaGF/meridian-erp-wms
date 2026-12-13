@@ -3,11 +3,15 @@
 namespace App\Models;
 
 use App\Enums\BranchStatus;
+use App\Models\Concerns\LocksForUpdate;
+use App\Notifications\WmsEventNotification;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Branch extends Model
 {
+    use LocksForUpdate;
+
     protected $fillable = ['code', 'name', 'credit_limit', 'outstanding_balance', 'status'];
 
     protected function casts(): array
@@ -61,5 +65,14 @@ class Branch extends Model
     public function erpCustomer(): string
     {
         return "Branch #{$this->branchNumber()} ({$this->shortName()})";
+    }
+
+    // [CRITICAL] WMS events (payment verified/rejected) reach every user of
+    // the branch via database notifications (prototype notifications parity).
+    public function notifyBranchUsers(string $category, string $message): void
+    {
+        foreach ($this->users as $branchUser) {
+            $branchUser->notify(new WmsEventNotification($category, $message));
+        }
     }
 }

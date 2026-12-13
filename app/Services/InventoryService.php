@@ -12,7 +12,7 @@ class InventoryService
     // instance that the WMS might be holding.
     public function assertStock(int $productId, int $qty): Product
     {
-        $product = Product::query()->whereKey($productId)->lockForUpdate()->firstOrFail();
+        $product = Product::lockAndFind($productId);
 
         if (! $product->hasStock($qty)) {
             throw new InsufficientStockException(
@@ -36,7 +36,7 @@ class InventoryService
     // Receiving (PO -> stock) and stock-in flows.
     public function addStock(int $productId, int $qty): Product
     {
-        $product = Product::query()->whereKey($productId)->lockForUpdate()->firstOrFail();
+        $product = Product::lockAndFind($productId);
         $product->increment('stock', $qty);
 
         return $product->refresh();

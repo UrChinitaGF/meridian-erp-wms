@@ -2,10 +2,14 @@
 
 namespace App\Models;
 
+use App\Enums\ProductStatus;
+use App\Models\Concerns\LocksForUpdate;
 use Illuminate\Database\Eloquent\Model;
 
 class Product extends Model
 {
+    use LocksForUpdate;
+
     protected $fillable = ['sku', 'name', 'category', 'price', 'stock', 'status'];
 
     protected function casts(): array
@@ -13,6 +17,7 @@ class Product extends Model
         return [
             'price' => 'decimal:2',
             'stock' => 'integer',
+            'status' => ProductStatus::class,
         ];
     }
 

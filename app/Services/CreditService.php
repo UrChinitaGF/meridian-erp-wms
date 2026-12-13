@@ -12,7 +12,7 @@ class CreditService
     // outstanding_balance + order total must never exceed credit_limit.
     public function assertCanPlaceOrder(int $branchId, float $orderTotal): Branch
     {
-        $branch = Branch::query()->whereKey($branchId)->lockForUpdate()->firstOrFail();
+        $branch = Branch::lockAndFind($branchId);
 
         if (round((float) $branch->outstanding_balance + $orderTotal, 2) > (float) $branch->credit_limit) {
             throw new CreditLimitExceededException(
@@ -26,7 +26,7 @@ class CreditService
     // Write-back #1 (prototype handleOrderSubmit): place order -> increment outstanding.
     public function increaseOutstanding(int $branchId, float $amount): Branch
     {
-        $branch = Branch::query()->whereKey($branchId)->lockForUpdate()->firstOrFail();
+        $branch = Branch::lockAndFind($branchId);
         $branch->outstanding_balance = round((float) $branch->outstanding_balance + $amount, 2);
 
         if ($branch->outstanding_balance >= (float) $branch->credit_limit) {
@@ -41,7 +41,7 @@ class CreditService
     // Write-back #2 (prototype verifyPayment): payment verified -> settle outstanding.
     public function settleOutstanding(int $branchId, float $amount): Branch
     {
-        $branch = Branch::query()->whereKey($branchId)->lockForUpdate()->firstOrFail();
+        $branch = Branch::lockAndFind($branchId);
         $branch->outstanding_balance = max(0, round((float) $branch->outstanding_balance - $amount, 2));
 
         if ($branch->outstanding_balance < (float) $branch->credit_limit) {

@@ -3,9 +3,9 @@
 namespace App\Filament\Wms\Resources\BranchOrders\Pages;
 
 use App\Filament\Wms\Resources\BranchOrders\BranchOrderResource;
-use Filament\Resources\Pages\CreateRecord;
+use App\Filament\Pages\BaseCreateRecord;
 
-class CreateBranchOrder extends CreateRecord
+class CreateBranchOrder extends BaseCreateRecord
 {
     protected static string $resource = BranchOrderResource::class;
 }

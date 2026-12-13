@@ -3,17 +3,9 @@
 namespace App\Filament\Erp\Resources\Branches\Pages;
 
 use App\Filament\Erp\Resources\Branches\BranchResource;
-use Filament\Actions\CreateAction;
-use Filament\Resources\Pages\ListRecords;
+use App\Filament\Pages\BaseListRecord;
 
-class ListBranches extends ListRecords
+class ListBranches extends BaseListRecord
 {
     protected static string $resource = BranchResource::class;
-
-    protected function getHeaderActions(): array
-    {
-        return [
-            CreateAction::make(),
-        ];
-    }
 }

@@ -3,8 +3,8 @@
 namespace App\Filament\Erp\Resources\SalesOrders\Tables;
 
 use App\Enums\SalesOrderStatus;
-use Filament\Actions\BulkActionGroup;
-use Filament\Actions\DeleteBulkAction;
+use App\Filament\Components\MoneyColumn;
+use App\Filament\Components\TableDefaults;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
@@ -33,9 +33,7 @@ class SalesOrdersTable
                 TextColumn::make('order_date')
                     ->date('Y-m-d')
                     ->sortable(),
-                TextColumn::make('total')
-                    ->money('USD')
-                    ->sortable(),
+                MoneyColumn::make('total'),
                 TextColumn::make('source')
                     ->badge()
                     ->color(fn ($state) => $state === 'WMS' ? 'info' : 'gray'),
@@ -49,10 +47,6 @@ class SalesOrdersTable
             ->recordActions([
                 EditAction::make(),
             ])
-            ->toolbarActions([
-                BulkActionGroup::make([
-                    DeleteBulkAction::make(),
-                ]),
-            ]);
+            ->toolbarActions(TableDefaults::bulkDeleteToolbar());
     }
 }

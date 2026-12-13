@@ -3,17 +3,9 @@
 namespace App\Filament\Erp\Resources\Users\Pages;
 
 use App\Filament\Erp\Resources\Users\UserResource;
-use Filament\Actions\CreateAction;
-use Filament\Resources\Pages\ListRecords;
+use App\Filament\Pages\BaseListRecord;
 
-class ListUsers extends ListRecords
+class ListUsers extends BaseListRecord
 {
     protected static string $resource = UserResource::class;
-
-    protected function getHeaderActions(): array
-    {
-        return [
-            CreateAction::make(),
-        ];
-    }
 }

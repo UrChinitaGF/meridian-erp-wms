@@ -3,17 +3,9 @@
 namespace App\Filament\Erp\Resources\PurchaseOrders\Pages;
 
 use App\Filament\Erp\Resources\PurchaseOrders\PurchaseOrderResource;
-use Filament\Actions\DeleteAction;
-use Filament\Resources\Pages\EditRecord;
+use App\Filament\Pages\BaseEditRecord;
 
-class EditPurchaseOrder extends EditRecord
+class EditPurchaseOrder extends BaseEditRecord
 {
     protected static string $resource = PurchaseOrderResource::class;
-
-    protected function getHeaderActions(): array
-    {
-        return [
-            DeleteAction::make(),
-        ];
-    }
 }

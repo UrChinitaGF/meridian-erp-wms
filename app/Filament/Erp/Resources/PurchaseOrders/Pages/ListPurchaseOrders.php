@@ -3,17 +3,9 @@
 namespace App\Filament\Erp\Resources\PurchaseOrders\Pages;
 
 use App\Filament\Erp\Resources\PurchaseOrders\PurchaseOrderResource;
-use Filament\Actions\CreateAction;
-use Filament\Resources\Pages\ListRecords;
+use App\Filament\Pages\BaseListRecord;
 
-class ListPurchaseOrders extends ListRecords
+class ListPurchaseOrders extends BaseListRecord
 {
     protected static string $resource = PurchaseOrderResource::class;
-
-    protected function getHeaderActions(): array
-    {
-        return [
-            CreateAction::make(),
-        ];
-    }
 }

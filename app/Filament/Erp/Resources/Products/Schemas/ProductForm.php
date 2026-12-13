@@ -2,7 +2,9 @@
 
 namespace App\Filament\Erp\Resources\Products\Schemas;
 
-use Filament\Forms\Components\Select;
+use App\Enums\ProductStatus;
+use App\Filament\Components\MoneyInput;
+use App\Filament\Components\StatusSelect;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
 
@@ -23,20 +25,13 @@ class ProductForm
                 TextInput::make('category')
                     ->required()
                     ->maxLength(255),
-                TextInput::make('price')
-                    ->required()
-                    ->numeric()
-                    ->minValue(0)
-                    ->prefix('$'),
+                MoneyInput::make('price'),
                 TextInput::make('stock')
                     ->required()
                     ->numeric()
                     ->minValue(0)
                     ->default(0),
-                Select::make('status')
-                    ->options(['Active' => 'Active', 'Inactive' => 'Inactive'])
-                    ->default('Active')
-                    ->required(),
+                StatusSelect::make(ProductStatus::class, ProductStatus::Active),
             ]);
     }
 }

@@ -4,10 +4,11 @@ namespace App\Filament\Erp\Resources\PurchaseOrders\Tables;
 
 use App\Enums\PurchaseOrderStatus;
 use App\Enums\Severity;
+use App\Filament\Components\MoneyColumn;
+use App\Filament\Components\TableDefaults;
 use App\Services\AuditLogger;
+use App\Support\PolicyGuard;
 use Filament\Actions\Action;
-use Filament\Actions\BulkActionGroup;
-use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
@@ -29,9 +30,7 @@ class PurchaseOrdersTable
                     ->sortable()
                     ->placeholder('—'),
                 TextColumn::make('items'),
-                TextColumn::make('total')
-                    ->money('USD')
-                    ->sortable(),
+                MoneyColumn::make('total'),
                 TextColumn::make('status')
                     ->badge(),
             ])
@@ -47,7 +46,7 @@ class PurchaseOrdersTable
                     ->visible(fn (Model $record) => $record->status === PurchaseOrderStatus::Pending)
                     ->requiresConfirmation()
                     ->action(function (Model $record) {
-                        abort_unless(auth()->user()->can('update', $record), 403);
+                        PolicyGuard::authorizeUpdate($record);
 
                         $record->update(['status' => PurchaseOrderStatus::Approved]);
                         app(AuditLogger::class)->logUser(
@@ -58,10 +57,6 @@ class PurchaseOrdersTable
                         );
                     }),
             ])
-            ->toolbarActions([
-                BulkActionGroup::make([
-                    DeleteBulkAction::make(),
-                ]),
-            ]);
+            ->toolbarActions(TableDefaults::bulkDeleteToolbar());
     }
 }

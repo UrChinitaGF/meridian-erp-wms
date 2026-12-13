@@ -3,17 +3,9 @@
 namespace App\Filament\Erp\Resources\Branches\Pages;
 
 use App\Filament\Erp\Resources\Branches\BranchResource;
-use Filament\Actions\DeleteAction;
-use Filament\Resources\Pages\EditRecord;
+use App\Filament\Pages\BaseEditRecord;
 
-class EditBranch extends EditRecord
+class EditBranch extends BaseEditRecord
 {
     protected static string $resource = BranchResource::class;
-
-    protected function getHeaderActions(): array
-    {
-        return [
-            DeleteAction::make(),
-        ];
-    }
 }

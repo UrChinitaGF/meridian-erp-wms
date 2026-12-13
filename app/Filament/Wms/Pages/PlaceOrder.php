@@ -2,6 +2,7 @@
 
 namespace App\Filament\Wms\Pages;
 
+use App\Enums\ProductStatus;
 use App\Exceptions\CreditLimitExceededException;
 use App\Exceptions\InsufficientStockException;
 use App\Models\Branch;
@@ -68,7 +69,7 @@ class PlaceOrder extends Page
                     ->label('Product')
                     // [CRITICAL] Options are built from LIVE ERP inventory and
                     // prices on every render — never a cached copy (invariant §6.1).
-                    ->options(fn () => Product::query()->where('status', 'Active')->orderBy('sku')->get()->mapWithKeys(
+                    ->options(fn () => Product::query()->where('status', ProductStatus::Active)->orderBy('sku')->get()->mapWithKeys(
                         fn (Product $p) => [$p->id => "{$p->sku} — {$p->name} ($" . number_format((float) $p->price, 2) . ', ' . $p->stock . ' in stock)'],
                     ))
                     ->searchable()

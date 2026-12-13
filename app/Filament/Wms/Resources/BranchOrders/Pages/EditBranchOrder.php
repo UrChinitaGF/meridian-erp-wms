@@ -3,17 +3,9 @@
 namespace App\Filament\Wms\Resources\BranchOrders\Pages;
 
 use App\Filament\Wms\Resources\BranchOrders\BranchOrderResource;
-use Filament\Actions\DeleteAction;
-use Filament\Resources\Pages\EditRecord;
+use App\Filament\Pages\BaseEditRecord;
 
-class EditBranchOrder extends EditRecord
+class EditBranchOrder extends BaseEditRecord
 {
     protected static string $resource = BranchOrderResource::class;
-
-    protected function getHeaderActions(): array
-    {
-        return [
-            DeleteAction::make(),
-        ];
-    }
 }

@@ -3,17 +3,9 @@
 namespace App\Filament\Erp\Resources\Vendors\Pages;
 
 use App\Filament\Erp\Resources\Vendors\VendorResource;
-use Filament\Actions\CreateAction;
-use Filament\Resources\Pages\ListRecords;
+use App\Filament\Pages\BaseListRecord;
 
-class ListVendors extends ListRecords
+class ListVendors extends BaseListRecord
 {
     protected static string $resource = VendorResource::class;
-
-    protected function getHeaderActions(): array
-    {
-        return [
-            CreateAction::make(),
-        ];
-    }
 }

@@ -3,17 +3,9 @@
 namespace App\Filament\Erp\Resources\SalesOrders\Pages;
 
 use App\Filament\Erp\Resources\SalesOrders\SalesOrderResource;
-use Filament\Actions\DeleteAction;
-use Filament\Resources\Pages\EditRecord;
+use App\Filament\Pages\BaseEditRecord;
 
-class EditSalesOrder extends EditRecord
+class EditSalesOrder extends BaseEditRecord
 {
     protected static string $resource = SalesOrderResource::class;
-
-    protected function getHeaderActions(): array
-    {
-        return [
-            DeleteAction::make(),
-        ];
-    }
 }

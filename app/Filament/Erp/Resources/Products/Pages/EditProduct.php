@@ -3,17 +3,9 @@
 namespace App\Filament\Erp\Resources\Products\Pages;
 
 use App\Filament\Erp\Resources\Products\ProductResource;
-use Filament\Actions\DeleteAction;
-use Filament\Resources\Pages\EditRecord;
+use App\Filament\Pages\BaseEditRecord;
 
-class EditProduct extends EditRecord
+class EditProduct extends BaseEditRecord
 {
     protected static string $resource = ProductResource::class;
-
-    protected function getHeaderActions(): array
-    {
-        return [
-            DeleteAction::make(),
-        ];
-    }
 }
