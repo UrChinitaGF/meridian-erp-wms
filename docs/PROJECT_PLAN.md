@@ -106,14 +106,14 @@ rather than beside it.
 
 ## 9. Delivery Phases
 
-| # | Phase | Outcome |
-|---|---|---|
-| 0 | Baseline & scaffolding | Framework + admin-panel stack installed; both panels boot |
-| 1 | Domain & data | Migrations, models, seeders (prototype demo dataset), policies, audit log |
-| 2 | ERP panel | Inventory, Sales, Purchasing, Users/RBAC, Audit log resources |
-| 3 | WMS panel | Branch ordering (guards), proof upload, reconciliation transaction |
-| 4 | Realtime & AI | Cross-panel sync, notifications, whitelisted assistant tools |
-| 5 | Hardening | Automated tests for every invariant, UAT, deploy |
+| # | Phase | Outcome | Status |
+|---|---|---|---|
+| 0 | Baseline & scaffolding | Laravel 13.46 + Filament 5.12 + Livewire 4.4 + Tailwind 4; `erp` + `wms` panels boot | ✅ done |
+| 1 | Domain & data | Migrations, models, enums, seeders (prototype demo dataset), policies, audit log | ✅ done |
+| 2 | ERP panel | Inventory, Sales, Purchasing, Users/RBAC, Audit log resources | ✅ done (baseline parity) |
+| 3 | WMS panel | Branch ordering (guards), proof reference, reconciliation transaction | ✅ done (baseline parity) |
+| 4 | Realtime & AI | Cross-panel sync, notifications, whitelisted assistant tools | ⏳ queued |
+| 5 | Hardening | Automated tests for every invariant, UAT, deploy | 🔄 invariant tests ✅ 16/16; UAT + deploy queued |
 
 ## 10. Design System
 

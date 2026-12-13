@@ -31,11 +31,15 @@ the ERP↔WMS integration contract. Phases and full detail: `docs/PROJECT_PLAN.m
 | 2026-12-13 | Reconstructed plan to **v2.0**: locked stack (Laravel 13.x / Filament 5.x / Livewire 4.x / Tailwind 4.x), adopted prototype repo as design source (token + view mapping tables), comment/PR conventions, docs map | `docs/PROJECT_PLAN.md` | §2 stack table vs `composer.json`; §3.1 tokens vs prototype `:root` |
 | 2026-12-13 | Replaced stock Laravel README with project README: overview, stack, quick start, demo accounts, full ERP↔WMS loop, docs map, review conventions | `README.md` | Demo credentials table matches seeder |
 | 2026-12-13 | Created this project log (plan + updates done) | `PROJECT_LOG.md` | — |
+| 2026-12-13 | **Phase 0→3 baseline build**: domain layer (9 migrations, 6 enums, 8 models), invariant services (`InventoryService`, `CreditService`, `OrderingService`, `ReconciliationService`, `AuditLogger`), `erp` + `wms` panels, 8 Filament resources + dashboard widgets, `PlaceOrder` Livewire page, exact-prototype seeder, Tailwind 4 `@theme` tokens, notifications table | `app/**`, `database/**`, `resources/css/app.css` | Search `[CRITICAL]` — all guards live in services, not UI. `AdminPanelProvider` retired in favour of `ErpPanelProvider` + `WmsPanelProvider` (`bootstrap/providers.php`) |
+| 2026-12-13 | PHP 8.5 + Filament 5 quirk: trait-flattened nav statics cannot be redeclared and bare `UnitEnum` resolves namespaced — navigation expressed as `getNavigationGroup()` / `getNavigationLabel()` / `getNavigationIcon()` overrides matching base signatures | `app/Filament/**` | Do not reintroduce `protected static $navigationGroup` in namespaced Filament classes |
+| 2026-12-13 | Create pages gate direct access via policy (`abort_unless(canCreate(), 403)` in `mount()`) — Filament 5 does not gate the `/create` route itself | `app/Filament/Erp/Resources/*/Pages/Create*.php` | RBAC invariant §6.5 over HTTP |
+| 2026-12-13 | **Test run: 16/16 feature tests green** (42 assertions) — order guards (stock + credit), reconciliation atomicity (full rollback when stock moved), double-verify rejection, RBAC per persona, panel smoke. Live E2E demo: `scripts/demo-erp-wms-loop.php` → FF-9003 placed → SO-8004 created (source WMS), stock 150→140, credit 10,500→10,999.90→10,500, audit `Branch #402 (WMS)`. Server smoke: `/erp/login` + `/wms/login` 200, guests 302 | `tests/Feature/*`, `scripts/demo-erp-wms-loop.php` | Commit `b6b48e9` |
 
 ## 3. Next Updates (queued)
 
-- [ ] Phase 0→3 build: domain migrations/models/enums, services (`InventoryService`, `CreditService`, `ReconciliationService`, `AuditLogger`), `erp` + `wms` panels, resources, `PlaceOrder` Livewire page, seeder with exact prototype dataset
-- [ ] Invariant feature tests (order guards, reconciliation atomicity, RBAC) + smoke tests
+- [x] Phase 0→3 build: domain migrations/models/enums, services, `erp` + `wms` panels, resources, `PlaceOrder` Livewire page, seeder with exact prototype dataset
+- [x] Invariant feature tests (order guards, reconciliation atomicity, RBAC) + smoke tests — 16/16 green
 - [ ] Phase 4: whitelisted chat tools — `check_balance`, `list_orders`, `check_stock`, `handoff_human`
 - [ ] Phase 4: broadcast-based cross-panel live sync (beyond Livewire re-render)
 - [ ] Phase 5: UAT with demo accounts, deploy pipeline
