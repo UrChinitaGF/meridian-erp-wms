@@ -1,0 +1,50 @@
+@import 'tailwindcss';
+
+/*
+ * Design-system port of the Meridian ERP + FranchiseFlow WMS prototypes
+ * (Cal.com-inspired monochrome; see docs/PROJECT_PLAN.md §3.1).
+ * TailwindCSS 4 @theme tokens — light values; .dark overrides below.
+ */
+@theme {
+    --color-bg: #ffffff;
+    --color-card: #ffffff;
+    --color-text: #242424;
+    --color-muted: #898989;
+    --color-border: rgba(34, 42, 53, 0.08);
+    --color-accent: #000000;
+    --color-accent-hover: #333333;
+
+    --radius-card: 8px;
+
+    --shadow-card: rgba(19, 19, 22, 0.04) 0px 1px 5px -4px,
+        rgba(34, 42, 53, 0.08) 0px 0px 0px 1px,
+        rgba(34, 42, 53, 0.05) 0px 4px 8px 0px;
+    --shadow-elevated: rgba(19, 19, 22, 0.08) 0px 4px 16px -4px,
+        rgba(34, 42, 53, 0.1) 0px 0px 0px 1px;
+
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-mono: 'Roboto Mono', ui-monospace, monospace;
+}
+
+/* [MIGRATION-TARGET] prototype [data-theme="dark"] block */
+.dark {
+    --color-bg: #0f1115;
+    --color-card: #16181d;
+    --color-text: #ededed;
+    --color-muted: #9ba1a6;
+    --color-border: rgba(255, 255, 255, 0.1);
+    --color-accent: #ffffff;
+    --color-accent-hover: #e0e0e0;
+
+    --shadow-card: rgba(0, 0, 0, 0.4) 0px 1px 5px -4px,
+        rgba(255, 255, 255, 0.08) 0px 0px 0px 1px,
+        rgba(0, 0, 0, 0.3) 0px 4px 8px 0px;
+    --shadow-elevated: rgba(0, 0, 0, 0.6) 0px 4px 16px -4px,
+        rgba(255, 255, 255, 0.12) 0px 0px 0px 1px;
+}
+
+body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+}
